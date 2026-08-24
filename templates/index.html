@@ -100,11 +100,15 @@
   .toolkit-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;}
   .tool-card{
     background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px;
-    cursor:pointer; transition:border-color 0.15s, transform 0.1s; position:relative;
+    cursor:pointer; transition:border-color 0.15s, transform 0.15s, box-shadow 0.15s; position:relative;
+    box-shadow:0 2px 8px -4px rgba(18,22,43,0.06);
   }
-  .tool-card:hover{border-color:var(--violet); transform:translateY(-2px);}
+  .tool-card:hover{border-color:var(--violet); transform:translateY(-3px); box-shadow:0 12px 24px -10px rgba(91,76,240,0.25);}
   .tool-card.active-tool{border-color:var(--emerald);}
-  .tool-icon{font-size:20px; margin-bottom:10px;}
+  .tool-icon{
+    font-size:19px; margin-bottom:12px; width:38px; height:38px; border-radius:10px;
+    background:var(--violet-soft); display:flex; align-items:center; justify-content:center;
+  }
   .tool-name{font-weight:600; font-size:13.5px; margin-bottom:4px;}
   .tool-desc{font-size:11.5px; color:var(--ink-soft); line-height:1.4;}
   .tool-badge{
@@ -114,7 +118,7 @@
   .badge-live{background:var(--emerald-soft); color:var(--emerald);}
   .badge-soon{background:var(--paper-dim); color:var(--ink-soft);}
 
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px; margin-bottom:20px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px; margin-bottom:20px; box-shadow:0 2px 8px -4px rgba(18,22,43,0.06);}
   .card-label{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--violet); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:14px; display:block;}
 
   .drop{border:1.5px dashed var(--line); border-radius:10px; padding:32px; text-align:center; cursor:pointer; transition:border-color 0.15s, background 0.15s;}
@@ -315,11 +319,15 @@
   .choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:640px;}
   .choice-card{
     background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:26px;
-    cursor:pointer; transition:border-color 0.15s, transform 0.1s;
+    cursor:pointer; transition:border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    box-shadow:0 2px 8px -4px rgba(18,22,43,0.06);
   }
-  .choice-card:hover{border-color:var(--violet); transform:translateY(-2px);}
+  .choice-card:hover{border-color:var(--violet); transform:translateY(-3px); box-shadow:0 12px 24px -10px rgba(91,76,240,0.25);}
   .choice-card.selected{border-color:var(--violet); background:var(--violet-soft);}
-  .choice-icon{font-size:26px; margin-bottom:10px;}
+  .choice-icon{
+    font-size:24px; margin-bottom:14px; width:52px; height:52px; border-radius:14px;
+    background:var(--violet-soft); display:flex; align-items:center; justify-content:center;
+  }
   .choice-title{font-weight:700; font-size:15px; margin-bottom:6px;}
   .choice-desc{font-size:12.5px; color:var(--ink-soft); line-height:1.5;}
   .upload-zone{
@@ -330,27 +338,42 @@
   .upload-zone:hover{border-color:var(--violet);}
 
   /* ---- Phase 2: template gallery ---- */
-  .tpl-gallery{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;}
+  .tpl-gallery{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
   .tpl-gcard{
     background:var(--card); border:1.5px solid var(--line); border-radius:14px; overflow:hidden;
-    cursor:pointer; transition:border-color 0.15s, transform 0.15s;
+    cursor:pointer; transition:border-color 0.15s, transform 0.15s, box-shadow 0.15s;
   }
-  .tpl-gcard:hover{border-color:var(--violet); transform:translateY(-3px);}
+  .tpl-gcard:hover{border-color:var(--violet); transform:translateY(-4px); box-shadow:0 16px 32px -12px rgba(18,22,43,0.18);}
   .tpl-gpreview{
-    height:150px; background:var(--paper-dim); padding:16px; position:relative; overflow:hidden;
+    height:230px; background:white; padding:18px 18px 0; position:relative; overflow:hidden;
+    border-bottom:1px solid var(--line);
   }
-  .tpl-gpreview .mini-name{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:12px;}
-  .tpl-gpreview .mini-line{height:5px; background:var(--line); border-radius:3px; margin-top:7px;}
-  .tpl-gpreview .mini-line.short{width:55%;}
   .tpl-badge{
     position:absolute; top:10px; right:10px; font-size:9px; font-weight:700; text-transform:uppercase;
-    padding:3px 8px; border-radius:20px; letter-spacing:0.03em; background:var(--ink); color:white;
+    padding:3px 8px; border-radius:20px; letter-spacing:0.03em; background:var(--ink); color:white; z-index:2;
   }
-  .tpl-gbody{padding:14px 16px;}
+  .tpl-gbody{padding:15px 16px 17px;}
   .tpl-gname{font-weight:700; font-size:13.5px;}
   .tpl-gdesc{font-size:11.5px; color:var(--ink-soft); margin-top:4px; line-height:1.4;}
-  .tpl-use-btn{width:100%; margin-top:10px; background:var(--ink); color:white; padding:9px; font-size:12.5px;}
+  .tpl-use-btn{width:100%; margin-top:11px; background:var(--ink); color:white; padding:9px; font-size:12.5px;}
   .tpl-gcard:hover .tpl-use-btn{background:var(--violet);}
+
+  /* Rich mini-resume thumbnail components */
+  .rt-head{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+  .rt-avatar{width:26px; height:26px; border-radius:50%; flex-shrink:0;}
+  .rt-name{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:11px; line-height:1.2;}
+  .rt-role{font-size:8px; margin-top:2px;}
+  .rt-contact-row{display:flex; gap:5px; margin-bottom:9px;}
+  .rt-contact-pill{height:5px; border-radius:3px; background:#eee; flex:1;}
+  .rt-bar{height:4px; border-radius:2px; margin:3px 0; background:#e2e2e2;}
+  .rt-bar.w100{width:100%;} .rt-bar.w90{width:90%;} .rt-bar.w75{width:75%;} .rt-bar.w60{width:60%;} .rt-bar.w45{width:45%;} .rt-bar.w30{width:30%;}
+  .rt-sectitle{font-size:7.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin:9px 0 5px;}
+  .rt-tags{display:flex; gap:4px; flex-wrap:wrap; margin-top:6px;}
+  .rt-tag{font-size:6.5px; padding:2px 6px; border-radius:8px; font-weight:600;}
+  .rt-col2{display:flex; gap:14px;}
+  .rt-colA{flex:1;} .rt-colB{flex:1;}
+  .rt-sidebar-block{position:absolute; top:0; bottom:0; width:36%; padding:16px 12px;}
+  .rt-fade{position:absolute; bottom:0; left:0; right:0; height:36px; background:linear-gradient(transparent, white);}
 
   /* ---- Phase 3: split-screen editor ---- */
   .editor-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start;}
@@ -618,13 +641,17 @@
     <p style="color:var(--ink-soft); font-size:14px; margin-bottom:24px;">All templates are single-column underneath the styling, so every one stays ATS-safe.</p>
     <div class="tpl-gallery">
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('european')">
-        <div class="tpl-gpreview">
-          <span class="tpl-badge">European Format</span>
-          <div class="mini-name" style="text-align:center;">JOHN DOE</div>
-          <div class="mini-line short" style="margin:8px auto 0;"></div>
-          <div class="mini-line" style="margin-top:14px;"></div>
-          <div class="mini-line short"></div>
-          <div class="mini-line"></div>
+        <div class="tpl-gpreview" style="text-align:center;">
+          <span class="tpl-badge">European</span>
+          <div class="rt-avatar" style="background:#e2e2e2; margin:14px auto 6px;"></div>
+          <div class="rt-name">SANDRA MAXWELL</div>
+          <div class="rt-bar w45" style="margin:5px auto;"></div>
+          <div class="rt-sectitle" style="text-align:center;">Experience</div>
+          <div class="rt-bar w90" style="margin-left:auto; margin-right:auto;"></div>
+          <div class="rt-bar w75" style="margin-left:auto; margin-right:auto;"></div>
+          <div class="rt-sectitle" style="text-align:center;">Languages</div>
+          <div class="rt-bar w60" style="margin-left:auto; margin-right:auto;"></div>
+          <div class="rt-fade"></div>
         </div>
         <div class="tpl-gbody">
           <div class="tpl-gname">European</div>
@@ -632,13 +659,22 @@
           <button class="tpl-use-btn">Use this template</button>
         </div>
       </div>
+
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('modern')">
         <div class="tpl-gpreview">
           <span class="tpl-badge" style="background:var(--violet);">Recommended</span>
-          <div class="mini-name">John Doe</div>
-          <div class="mini-line short"></div>
-          <div class="mini-line" style="margin-top:14px; background:var(--violet-soft);"></div>
-          <div class="mini-line short" style="background:var(--violet-soft);"></div>
+          <div class="rt-head">
+            <div class="rt-avatar" style="background:var(--violet-soft);"></div>
+            <div><div class="rt-name" style="color:var(--violet);">Thomas Hamptone</div><div class="rt-role" style="color:var(--violet);">Project Manager</div></div>
+          </div>
+          <div class="rt-sectitle" style="color:var(--violet);">Summary</div>
+          <div class="rt-bar w100"></div><div class="rt-bar w75"></div>
+          <div class="rt-tags">
+            <span class="rt-tag" style="background:var(--violet-soft); color:var(--violet);">Leadership</span>
+            <span class="rt-tag" style="background:var(--violet-soft); color:var(--violet);">Strategy</span>
+            <span class="rt-tag" style="background:var(--violet-soft); color:var(--violet);">Agile</span>
+          </div>
+          <div class="rt-fade"></div>
         </div>
         <div class="tpl-gbody">
           <div class="tpl-gname">Modern</div>
@@ -646,13 +682,17 @@
           <button class="tpl-use-btn">Use this template</button>
         </div>
       </div>
+
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('ats')">
         <div class="tpl-gpreview">
-          <span class="tpl-badge" style="background:var(--emerald);">ATS Template</span>
-          <div class="mini-name">John Doe</div>
-          <div class="mini-line short"></div>
-          <div class="mini-line" style="margin-top:14px;"></div>
-          <div class="mini-line"></div>
+          <span class="tpl-badge" style="background:var(--emerald);">ATS</span>
+          <div class="rt-name">Muhammad Hanif</div>
+          <div class="rt-role">Production Manager · Jeddah, KSA</div>
+          <div class="rt-sectitle">Summary</div>
+          <div class="rt-bar w100"></div><div class="rt-bar w90"></div>
+          <div class="rt-sectitle">Work Experience</div>
+          <div class="rt-bar w75"></div><div class="rt-bar w60"></div><div class="rt-bar w45"></div>
+          <div class="rt-fade"></div>
         </div>
         <div class="tpl-gbody">
           <div class="tpl-gname">ATS</div>
@@ -660,13 +700,17 @@
           <button class="tpl-use-btn">Use this template</button>
         </div>
       </div>
+
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('classic')">
-        <div class="tpl-gpreview">
+        <div class="tpl-gpreview" style="font-family:Georgia,serif;">
           <span class="tpl-badge" style="background:#444;">Classic</span>
-          <div class="mini-name" style="font-family:Georgia,serif;">John Doe</div>
-          <div class="mini-line short"></div>
-          <div class="mini-line" style="margin-top:14px;"></div>
-          <div class="mini-line"></div>
+          <div class="rt-name" style="font-family:Georgia,serif; font-size:12px;">John Doe</div>
+          <div class="rt-role">Senior Accountant</div>
+          <div class="rt-sectitle" style="font-family:Georgia,serif; border-bottom:1px solid #333; padding-bottom:3px;">Experience</div>
+          <div class="rt-bar w90"></div><div class="rt-bar w75"></div>
+          <div class="rt-sectitle" style="font-family:Georgia,serif; border-bottom:1px solid #333; padding-bottom:3px;">Education</div>
+          <div class="rt-bar w60"></div>
+          <div class="rt-fade"></div>
         </div>
         <div class="tpl-gbody">
           <div class="tpl-gname">Classic</div>
@@ -674,12 +718,21 @@
           <button class="tpl-use-btn">Use this template</button>
         </div>
       </div>
+
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('bold')">
-        <div class="tpl-gpreview" style="background:#1a1a2e; padding:16px;">
+        <div class="tpl-gpreview" style="padding:0;">
           <span class="tpl-badge" style="background:#e94560;">Bold</span>
-          <div class="mini-name" style="color:white; margin-top:26px;">John Doe</div>
-          <div class="mini-line short" style="background:#3a3a5c;"></div>
-          <div class="mini-line" style="margin-top:14px; background:#3a3a5c;"></div>
+          <div style="background:#1a1a2e; padding:16px 18px 14px;">
+            <div class="rt-name" style="color:white;">Jack Wyatt</div>
+            <div class="rt-role" style="color:#e94560;">Senior Product Manager</div>
+          </div>
+          <div style="padding:12px 18px;">
+            <div class="rt-sectitle" style="color:#e94560;">Key Achievements</div>
+            <div class="rt-bar w90"></div><div class="rt-bar w75"></div>
+            <div class="rt-sectitle" style="color:#e94560;">Experience</div>
+            <div class="rt-bar w60"></div>
+          </div>
+          <div class="rt-fade"></div>
         </div>
         <div class="tpl-gbody">
           <div class="tpl-gname">Bold</div>
@@ -687,12 +740,16 @@
           <button class="tpl-use-btn">Use this template</button>
         </div>
       </div>
+
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('minimalist')">
-        <div class="tpl-gpreview">
-          <span class="tpl-badge" style="background:#999;">Minimalist</span>
-          <div class="mini-name" style="letter-spacing:0.04em;">John Doe</div>
-          <div class="mini-line short" style="background:#f0f0f0;"></div>
-          <div class="mini-line" style="margin-top:18px; background:#f0f0f0;"></div>
+        <div class="tpl-gpreview" style="padding:24px 22px 0;">
+          <span class="tpl-badge" style="background:#999;">Minimal</span>
+          <div class="rt-name" style="letter-spacing:0.08em; font-weight:500;">JOHN DOE</div>
+          <div class="rt-role" style="color:#aaa;">UX Designer</div>
+          <div class="rt-sectitle" style="color:#bbb; font-weight:500; letter-spacing:0.1em; margin-top:18px;">Experience</div>
+          <div class="rt-bar w75" style="background:#f2f2f2;"></div>
+          <div class="rt-bar w60" style="background:#f2f2f2;"></div>
+          <div class="rt-fade"></div>
         </div>
         <div class="tpl-gbody">
           <div class="tpl-gname">Minimalist</div>
@@ -700,12 +757,21 @@
           <button class="tpl-use-btn">Use this template</button>
         </div>
       </div>
+
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('creative')">
-        <div class="tpl-gpreview" style="border-left:5px solid #0d9488; padding-left:11px;">
+        <div class="tpl-gpreview" style="border-left:5px solid #0d9488; padding-left:15px;">
           <span class="tpl-badge" style="background:#0d9488;">Creative</span>
-          <div class="mini-name" style="color:#0d9488;">John Doe</div>
-          <div class="mini-line short" style="background:#e6fffa;"></div>
-          <div class="mini-line" style="margin-top:14px; background:#e6fffa;"></div>
+          <div class="rt-head">
+            <div class="rt-avatar" style="background:#e6fffa;"></div>
+            <div><div class="rt-name" style="color:#0d9488;">Harper Garcia</div><div class="rt-role" style="color:#0d9488;">Brand Strategist</div></div>
+          </div>
+          <div class="rt-sectitle" style="color:#0d9488;">Key Achievements</div>
+          <div class="rt-bar w90"></div>
+          <div class="rt-tags">
+            <span class="rt-tag" style="background:#e6fffa; color:#0d9488;">Branding</span>
+            <span class="rt-tag" style="background:#e6fffa; color:#0d9488;">Content</span>
+          </div>
+          <div class="rt-fade"></div>
         </div>
         <div class="tpl-gbody">
           <div class="tpl-gname">Creative</div>
@@ -713,12 +779,17 @@
           <button class="tpl-use-btn">Use this template</button>
         </div>
       </div>
+
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('executive')">
         <div class="tpl-gpreview">
           <span class="tpl-badge" style="background:#0b3d3b;">Executive</span>
-          <div class="mini-name" style="color:#0b3d3b; text-transform:uppercase;">John Doe</div>
-          <div class="mini-line short" style="background:#c9a227;"></div>
-          <div class="mini-line" style="margin-top:14px;"></div>
+          <div class="rt-name" style="color:#0b3d3b; text-transform:uppercase; letter-spacing:0.04em;">Joanna Nelson</div>
+          <div class="rt-bar w30" style="background:#c9a227; height:3px; margin-top:4px;"></div>
+          <div class="rt-sectitle" style="color:#0b3d3b; border-bottom:1.5px solid #c9a227; padding-bottom:3px;">Summary</div>
+          <div class="rt-bar w100"></div><div class="rt-bar w90"></div>
+          <div class="rt-sectitle" style="color:#0b3d3b; border-bottom:1.5px solid #c9a227; padding-bottom:3px;">Experience</div>
+          <div class="rt-bar w75"></div>
+          <div class="rt-fade"></div>
         </div>
         <div class="tpl-gbody">
           <div class="tpl-gname">Executive</div>
@@ -735,15 +806,20 @@
     <div class="tpl-gallery">
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('elegant')">
         <div class="tpl-gpreview" style="display:flex; gap:0; padding:0;">
-          <div style="background:#1a1a2e; width:38%; padding:14px;">
-            <div style="width:26px; height:26px; border-radius:50%; background:#3a3a5c; margin-bottom:8px;"></div>
-            <div class="mini-line" style="background:#3a3a5c; width:80%;"></div>
-            <div class="mini-line short" style="background:#3a3a5c;"></div>
+          <div style="background:#1a1a2e; width:38%; padding:16px 12px;">
+            <div class="rt-avatar" style="background:#3a3a5c; margin-bottom:8px;"></div>
+            <div class="rt-name" style="color:white; font-size:9px;">Ella White</div>
+            <div class="rt-role" style="color:#8888a8;">Growth Strategist</div>
+            <div class="rt-sectitle" style="color:#e94560; margin-top:12px;">Skills</div>
+            <div class="rt-bar w75" style="background:#3a3a5c;"></div>
+            <div class="rt-bar w60" style="background:#3a3a5c;"></div>
           </div>
-          <div style="flex:1; padding:14px;">
-            <span class="tpl-badge" style="position:static; display:inline-block; background:var(--ink); margin-bottom:8px;">Elegant</span>
-            <div class="mini-line"></div>
-            <div class="mini-line short"></div>
+          <div style="flex:1; padding:16px 14px;">
+            <span class="tpl-badge" style="position:static; display:inline-block; background:var(--ink); margin-bottom:10px;">Elegant</span>
+            <div class="rt-sectitle">Key Achievements</div>
+            <div class="rt-bar w90"></div><div class="rt-bar w75"></div>
+            <div class="rt-sectitle">Experience</div>
+            <div class="rt-bar w60"></div>
           </div>
         </div>
         <div class="tpl-gbody">
@@ -754,15 +830,20 @@
       </div>
       <div class="tpl-gcard" onclick="selectTemplateFromGallery('split')">
         <div class="tpl-gpreview" style="display:flex; gap:0; padding:0;">
-          <div style="background:var(--emerald-soft); width:38%; padding:14px;">
-            <div style="width:26px; height:26px; border-radius:50%; background:#b7e4d4; margin-bottom:8px;"></div>
-            <div class="mini-line" style="background:#b7e4d4; width:80%;"></div>
-            <div class="mini-line short" style="background:#b7e4d4;"></div>
+          <div style="background:var(--emerald-soft); width:38%; padding:16px 12px;">
+            <div class="rt-avatar" style="background:#b7e4d4; margin-bottom:8px;"></div>
+            <div class="rt-name" style="color:var(--emerald); font-size:9px;">Emma Smith</div>
+            <div class="rt-role" style="color:var(--emerald);">Operations Lead</div>
+            <div class="rt-sectitle" style="color:var(--emerald); margin-top:12px;">Skills</div>
+            <div class="rt-bar w75" style="background:#b7e4d4;"></div>
+            <div class="rt-bar w60" style="background:#b7e4d4;"></div>
           </div>
-          <div style="flex:1; padding:14px;">
-            <span class="tpl-badge" style="position:static; display:inline-block; background:var(--emerald); margin-bottom:8px;">Split</span>
-            <div class="mini-line"></div>
-            <div class="mini-line short"></div>
+          <div style="flex:1; padding:16px 14px;">
+            <span class="tpl-badge" style="position:static; display:inline-block; background:var(--emerald); margin-bottom:10px;">Split</span>
+            <div class="rt-sectitle">Key Achievements</div>
+            <div class="rt-bar w90"></div><div class="rt-bar w75"></div>
+            <div class="rt-sectitle">Experience</div>
+            <div class="rt-bar w60"></div>
           </div>
         </div>
         <div class="tpl-gbody">
