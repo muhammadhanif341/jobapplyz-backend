@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+jobapplyz-mvp/__pycache__/
+jobapplyz-mvp/uploads/
+jobapplyz-mvp/last_resume.json
+jobapplyz-mvp-old/
