@@ -13,7 +13,7 @@ from resume_builder import mock_generate_bullets, ai_generate_bullets, mock_gene
 
 app = Flask(__name__)
 CORS(app, resources={r"/api/*": {"origins": "*"}})
-UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "uploads")
+UPLOAD_FOLDER = "/tmp/uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
