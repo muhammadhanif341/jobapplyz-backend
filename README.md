@@ -1,90 +1,120 @@
-# JobApplyz — Phase 1: Resume Upload + AI Parsing
+# JobApplyz Backend
 
-This is the first working piece of the JobApplyz MVP. It lets a user upload a
-resume (PDF or .txt) and uses Claude (Anthropic's AI) to extract structured
-data: name, skills, job titles, years of experience, education, and a
-professional summary.
+JobApplyz is a Flask backend for resume parsing, job matching, cover-letter generation, resume tailoring, and resume-builder utilities. The repository also contains the Chrome autofill extension and the public site.
 
-## What you need before running this
+## Project structure
 
-**Option A — Free, no API credits needed (Mock Mode):**
-Skip the Anthropic API key entirely. This uses simple keyword-matching instead
-of real AI, so it's less accurate, but it lets you test the full app for $0.
+```text
+jobapplyz-backend/
+├── app.py
+├── cover_letter.py
+├── jobs_data.py
+├── matcher.py
+├── resume_builder.py
+├── resume_tailor.py
+├── requirements.txt
+├── Procfile
+├── sample_resume.txt
+├── templates/
+│   └── index.html
+├── jobapplyz-extension/
+│   ├── manifest.json
+│   ├── popup.html
+│   ├── popup.js
+│   ├── content.js
+│   ├── content.css
+│   ├── test-form.html
+│   └── README.md
+└── jobapplyz-site/
+    ├── index.html
+    ├── privacy-policy.html
+    └── terms-of-service.html
+```
 
-**Option B — Real AI parsing (needs API credits):**
-1. **Python 3.10+** installed on your computer.
-2. **An Anthropic API key.** Get one free at https://console.anthropic.com
-   (sign up, verify your phone number, claim the one-time $5 free trial
-   credit from the Dashboard, then go to "API Keys" and create a new key).
+## Run locally
 
-## Setup steps
+### 1. Create a virtual environment
 
-1. Open a terminal in this folder (`jobapplyz-mvp`).
+```bash
+python -m venv venv
+```
 
-2. Create a virtual environment and activate it:
-   ```
-   python3 -m venv venv
-   # Mac/Linux:
-   source venv/bin/activate
-   # Windows:
-   venv\Scripts\activate
-   ```
+Windows:
 
-3. Install the dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+```powershell
+venv\Scripts\activate
+```
 
-4. Choose your mode:
+macOS/Linux:
 
-   **Mock Mode (free, no API key needed):**
-   ```
-   # Mac/Linux:
-   export MOCK_MODE=true
-   # Windows (cmd):
-   set MOCK_MODE=true
-   # Windows (PowerShell):
-   $env:MOCK_MODE="true"
-   ```
+```bash
+source venv/bin/activate
+```
 
-   **Real AI Mode (needs API key + credits):**
-   ```
-   # Mac/Linux:
-   export ANTHROPIC_API_KEY=your_key_here
-   # Windows (cmd):
-   set ANTHROPIC_API_KEY=your_key_here
-   # Windows (PowerShell):
-   $env:ANTHROPIC_API_KEY="your_key_here"
-   ```
-   (Leave MOCK_MODE unset or set it to false for this mode.)
+### 2. Install dependencies
 
-5. Run the app:
-   ```
-   python app.py
-   ```
+```bash
+pip install -r requirements.txt
+```
 
-6. Open your browser and go to: **http://localhost:5000**
+### 3. Choose parsing mode
 
-7. Upload `sample_resume.txt` (included in this folder) to test it, or use
-   your own resume (PDF or .txt).
+For free local testing, use mock mode:
 
-Note: Mock Mode results are much rougher than real AI — it only catches
-common skill keywords and can't infer job titles, education, or years of
-experience. It's meant purely for testing the upload/display flow while you
-don't have API credits. Switch to Real AI Mode once you can add credits.
+Windows PowerShell:
 
-## What this does NOT do yet (upcoming phases)
+```powershell
+$env:MOCK_MODE="true"
+```
 
-- Does not fetch real job listings yet (Phase 2)
-- Does not generate tailored cover letters yet (Phase 2)
-- Does not autofill or auto-apply to jobs yet (Phase 3 and 4)
+Windows CMD:
 
-This is just the foundation: turning a messy resume into clean, structured
-data that later phases will use for matching and applying.
+```cmd
+set MOCK_MODE=true
+```
 
-## Files in this folder
+macOS/Linux:
 
-- `app.py` — the Flask backend (upload handling + AI parsing logic)
-- `templates/index.html` — the simple upload page you'll see in the browser
-- `sample_resume.txt` — a test resume you can use right away
-- `requirements.txt` — Python packages needed
+```bash
+export MOCK_MODE=true
+```
+
+For real Anthropic AI parsing, set `ANTHROPIC_API_KEY` and leave `MOCK_MODE` unset or set it to `false`.
+
+### 4. Start the backend
+
+```bash
+python app.py
+```
+
+Then open:
+
+```text
+http://localhost:5000
+```
+
+## Sample resume
+
+`sample_resume.txt` is a synthetic test resume and does not contain real personal contact information.
+
+## Chrome extension
+
+The `jobapplyz-extension/` directory contains the Phase 4 autofill extension. Its setup and usage instructions are in that directory's README.
+
+The extension reads the parsed resume from the running backend and fills matching fields on job forms. It does **not** automatically submit applications.
+
+## Runtime data
+
+The backend may create `uploads/` and `last_resume.json` while running. These are runtime data and are intentionally ignored by Git. Do not commit resumes, parsed personal information, API keys, or other user data.
+
+## Deployment
+
+The included `Procfile` uses Gunicorn:
+
+```text
+web: gunicorn app:app
+```
+
+## Current scope
+
+The backend currently provides resume parsing plus matching, cover-letter, resume-tailoring, and resume-builder endpoints. The Chrome extension provides assisted form filling and leaves final submission under the user's control.

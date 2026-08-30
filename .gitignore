@@ -1,9 +1,28 @@
+# Python
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+*$py.class
+
+# Virtual environments
 .venv/
 venv/
-jobapplyz-mvp/__pycache__/
-jobapplyz-mvp/uploads/
-jobapplyz-mvp/last_resume.json
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Runtime/generated files
+uploads/
+last_resume.json
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Legacy project directory (kept out of future commits)
 jobapplyz-mvp-old/
